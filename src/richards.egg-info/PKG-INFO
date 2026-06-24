@@ -1,0 +1,120 @@
+Metadata-Version: 2.4
+Name: richards
+Version: 1.0.0
+Summary: R.I.C.H.A.R.D.S. — Recursive Intelligence for Cosmic Heuristics, Analysis, Research & Dimensional Simulation
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: rich>=13.0.0
+Requires-Dist: textual>=0.50.0
+Requires-Dist: anthropic>=0.40.0
+Requires-Dist: openai>=1.0.0
+Requires-Dist: google-generativeai>=0.5.0
+Requires-Dist: numpy>=1.24.0
+Requires-Dist: drawille>=0.2.0
+Requires-Dist: pyyaml>=6.0
+
+# R.I.C.H.A.R.D.S.
+
+**Recursive Intelligence for Computational Heuristics, Analysis, Research & Data Synthesis**
+
+A terminal-based AI learning system with a mainframe aesthetic. Learn any subject through structured modules, run physics/math/ML simulations, keep a learning journal, build a persistent knowledge wiki, and interact with an AI tutor — all from your terminal.
+
+---
+
+## Quick Start
+
+```bash
+tar -xzf richards-terminal.tar.gz
+cd richards
+pip install -r requirements.txt
+python richards.py
+```
+
+On first run, R.I.C.H.A.R.D.S. guides you through provider setup. For free local AI, use Ollama.
+
+For the full TUI experience, just run `richards`. For the classic REPL, run `richards --classic`.
+
+---
+
+## Features
+
+### Learning Engine
+- **TEACH** — Structured modules on any topic with adaptive pacing and quizzes
+- **QUIZ** — AI-generated knowledge tests
+- **LAB** — Guided experiments: hypothesize, simulate, observe, analyze
+- **Spaced repetition** — Automatic review scheduling
+
+### Simulations
+
+| Command | Category | What it does |
+|---------|----------|-------------|
+| `RUN NBODY` | Physics | N-body gravitational dynamics with dark energy |
+| `RUN DOUBLESLIT` | Physics | Wave-particle duality demonstration |
+| `RUN WAVE` | Physics | Wave propagation with interference |
+| `RUN PLOT` | Math | Plot any f(x) in terminal braille |
+| `RUN GRADIENT` | Math | Gradient descent on a loss surface |
+| `RUN MANDELBROT` | Math | Fractal explorer with zoom/pan |
+| `RUN DISTRIBUTION` | Math | Normal, uniform, exponential, Poisson, binomial |
+| `RUN NEURALNET` | ML | Train a feedforward net, view loss/boundary |
+| `RUN PERCEPTRON` | ML | Single neuron decision boundary |
+| `RUN KMEANS` | ML | K-means clustering step by step |
+
+### Learning Journal
+- Log notes, reflections, questions, breakthroughs, experiments
+- Tag entries by topic, track mood and confidence
+- AI reflection — R.I.C.H.A.R.D.S. spots patterns and suggests connections
+- Full-text search, statistics, markdown export
+
+### AI Providers
+
+| Provider | Key Required | Local |
+|----------|-------------|-------|
+| Claude | Yes (`ANTHROPIC_API_KEY`) | No |
+| OpenAI | Yes (`OPENAI_API_KEY`) | No |
+| Gemini | Yes (`GOOGLE_API_KEY`) | No |
+| Ollama | No | Yes |
+| LM Studio | No | Yes |
+| Custom | Configurable | — |
+
+---
+
+## All Commands
+
+```
+TEACH <topic>       Learn any subject
+RUN <sim>           Run a simulation
+SIMULATE            List all simulations
+LAB                 Guided experiment
+QUIZ <topic>        Knowledge test
+JOURNAL             Learning journal (new/list/today/search/stats/reflect/export)
+JOURNAL <text>      Quick note
+ARCHIVE             Knowledge database
+DIAGNOSE            Progress & knowledge map
+SET PROVIDER <x>    Switch AI backend
+SET MODEL <x>       Change model
+SET KEY <x>         Set API key
+STATUS              System diagnostics
+HELP                Command reference
+EXIT                Shutdown
+```
+
+Or just type naturally — R.I.C.H.A.R.D.S. understands conversation.
+
+---
+
+## Project Structure
+
+```
+richards/
+├── richards.py        Main entry point & terminal UI
+├── config.py          Multi-provider configuration
+├── ai_provider.py     Claude/OpenAI/Gemini/Ollama/custom
+├── simulator.py       Physics simulations
+├── math_sim.py        Math simulations
+├── ml_sim.py          ML simulations
+├── journal.py         Learning journal
+├── tracker.py         Progress & spaced repetition
+└── requirements.txt   Dependencies
+```
+
+Data stored in `~/.richards/` (config, progress, journal, wiki, memory).

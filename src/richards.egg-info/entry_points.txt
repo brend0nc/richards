@@ -1,0 +1,2 @@
+[console_scripts]
+richards = richards.__main__:main
